@@ -274,9 +274,10 @@ class AlienInvasion:
                 break
 
     def _change_fleet_direction(self):
-        """Drio the entire fleet and change the fleet's direction."""
+        """Drop the fleet, reverse direction, and flip alien images."""
         for alien in self.aliens.sprites():
             alien.rect.y += self.settings.fleet_drop_speed
+            alien.flip_image()
         self.settings.fleet_direction *= -1
 
 
