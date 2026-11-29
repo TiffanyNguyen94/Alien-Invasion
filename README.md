@@ -13,4 +13,7 @@ Link:   https://freesound.org/people/nsstudios/sounds/344276/
 The background music is Swan lake, ballet suite, Op 20 : I: (Lake in the Moonlight), converted to .mp3 using OnlyMP3
 Link:   https://www.youtube.com/watch?v=Wkn8nJv9JbM
 
+The 8-bit explosion sound is from Freesound.org by the creator 'jhyland'
+Link:   https://freesound.org/people/jhyland/sounds/539668/
+
 
