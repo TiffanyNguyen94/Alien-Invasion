@@ -16,4 +16,9 @@ Link:   https://www.youtube.com/watch?v=Wkn8nJv9JbM
 The 8-bit explosion sound is from Freesound.org by the creator 'jhyland'
 Link:   https://freesound.org/people/jhyland/sounds/539668/
 
+The "bad explosion" sound is from Freesound.org by the creator 'deleted_user_364925'
+Link:   https://freesound.org/people/deleted_user_364925/sounds/47252/
+
+
+
 

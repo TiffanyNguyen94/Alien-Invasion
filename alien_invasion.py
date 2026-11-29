@@ -62,6 +62,11 @@ class AlienInvasion:
         self.laser_sound = pygame.mixer.Sound(laser_sound_path)
         self.laser_sound.set_volume(0.6)
 
+        # Load explosion sound
+        explosion_sound_path = Path("sounds/bad-explosion.wav")
+        self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
+        self.explosion_sound.set_volume(0.05)
+
         # Load background music.
         music_path = Path("sounds/Swan_Lake.mp3")
         pygame.mixer.music.load(music_path)
@@ -173,6 +178,7 @@ class AlienInvasion:
                 self.stats.score += self.settings.alien_points
             self.sb.prep_score()
             self.sb.check_high_score()
+            self.explosion_sound.play()
 
         if not self.aliens:
             # Destroy existing bullets and create new fleet
