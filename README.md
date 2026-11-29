@@ -1,10 +1,8 @@
 ## Track 2 Custom Game Assets
-For my theme, I chose SIGNALIS, which is a survival horror game I love. I drew a pretty simple 60x60 pixel art version of the Penrose ship to replace the original spaceship.
-
-I also made some corrupted Storch plushie sprites to replace the aliens, but those are going to be part of Milestone 2.
+I drew corrupted Storch plushie sprites to replace the aliens. I added custom explosion sounds for the alien collisions and had the assets flipped once it reached the edge of the screen.
 
 ## Demo Video Link
-https://youtu.be/EoCg-YKwZLM
+https://youtu.be/u2XXIYTNiZI
 
 ## Sound credits
 The laser sound is from Freesound.org by the creator 'nsstudios'
