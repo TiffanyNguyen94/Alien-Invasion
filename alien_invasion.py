@@ -227,21 +227,30 @@ class AlienInvasion:
             pygame.mouse.set_visible(True)
 
     def _create_fleet(self):
-        """Create the fleet of aliens."""
-        # Create an alien and keep adding aliens until there's no room left.
-        # Spacing between aliens is one alien width and one height.
+        """Create a filled triangular foramtion of aliens."""
         alien = Alien(self)
         alien_width, alien_height = alien.rect.size
 
-        current_x, current_y = alien_width, alien_height
-        while current_y < (self.settings.screen_height - 3 * alien_height):
-            while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y)
-                current_x += 2 * alien_width
+        center_x = self.settings.screen_width / 2
+        top_y = alien_height
+        rows = 6
 
-            # Finished a row; reset x value, and increment y value.
-            current_x = alien_width
-            current_y += 2 * alien_height
+        horizontal_spacing = alien_width + 20
+        vertical_spacing = alien_height + 15
+
+        for row in range(rows):
+            aliens_in_row = row + 1
+            y = top_y + row * vertical_spacing
+
+            # Center each row horizontally on the screen.
+            row_width = aliens_in_row * alien_width + (aliens_in_row - 1) * 10
+            start_x = center_x - row_width / 2
+
+            for col in range(aliens_in_row):
+                x = start_x + col * horizontal_spacing
+                self._create_alien(x, y)
+
+
 
     def _create_alien(self, x_position, y_position):
         """Create an alien and place it in the fleet."""
