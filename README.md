@@ -26,4 +26,9 @@ Link:   https://www.youtube.com/watch?v=6OFHXmiZP38
 The font is Instrument Serif on Google Fonts, designed by Rodrigo Fuenzalida and Jordan Egstad
 Link:   https://fonts.google.com/specimen/Instrument+Serif?preview.script=Latn
 
+The font is PressStart2P on Google Fonts, designed by CodeMan38
+Link:   https://fonts.google.com/specimen/Press+Start+2P
+
+
+
 

@@ -17,7 +17,7 @@ class Scoreboard:
 
         # Font settings for scoring information.
         self.text_color = (149,0,21)
-        self.font = pygame.font.SysFont(None, 48)
+        self.font = pygame.font.Font("fonts/PressStart2P-Regular.ttf", 30)
 
         # Prepare the initial score image.
         self.prep_score()

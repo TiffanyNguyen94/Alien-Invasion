@@ -55,7 +55,7 @@ class AlienInvasion:
         self.game_active = False
 
         # Make the Play button.
-        self.play_button = Button(self, "Play")
+        self.play_button = Button(self, "PLAY")
 
         # Load laser sound.
         laser_sound_path = Path("sounds/laser.wav")
