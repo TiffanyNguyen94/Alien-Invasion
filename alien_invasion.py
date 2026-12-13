@@ -209,6 +209,9 @@ class AlienInvasion:
             self._create_fleet()
             self.settings.increase_speed()
 
+            # Reset fleet direction so new aliens face and move right.
+            self.settings.fleet_direction = 1
+
             # Increase level.
             self.stats.level += 1
             self.sb.prep_level()
