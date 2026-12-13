@@ -1,8 +1,8 @@
 ## Track 2 Custom Game Assets
 I drew corrupted Storch plushie sprites to replace the aliens. I added custom explosion sounds for the alien collisions and had the assets flipped once it reached the edge of the screen.
 
-## Video Link
-
+## Final Submission Video Link
+https://youtu.be/ZjYZBXkojjw
 
 ## Sound credits
 The laser sound is from Freesound.org by the creator 'nsstudios'
