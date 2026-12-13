@@ -244,6 +244,9 @@ class AlienInvasion:
             self.bullets.empty()
             self.aliens.empty()
 
+            # Reset fleet direction so aliens face and move right.
+            self.settings.fleet_direction = 1
+
             # Create a new fleet and center the ship.
             self._create_fleet()
             self.ship.center_ship()
