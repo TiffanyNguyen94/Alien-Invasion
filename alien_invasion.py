@@ -67,6 +67,11 @@ class AlienInvasion:
         self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
         self.explosion_sound.set_volume(0.05)
 
+        # Load button click sound
+        button_click_sound_path = Path("sounds/button-sound.mp3")
+        self.button_click_sound = pygame.mixer.Sound(button_click_sound_path)
+        self.button_click_sound.set_volume(0.6)
+
         # Load background music.
         music_path = Path("sounds/Swan_Lake.mp3")
         pygame.mixer.music.load(music_path)
@@ -110,6 +115,10 @@ class AlienInvasion:
         """Start a new game when the player clicks Play."""
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
         if button_clicked and not self.game_active:
+
+            # Play button click sound
+            self.button_click_sound.play()
+
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
 
