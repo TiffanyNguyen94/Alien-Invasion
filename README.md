@@ -1,8 +1,8 @@
 ## Track 2 Custom Game Assets
 I drew corrupted Storch plushie sprites to replace the aliens. I added custom explosion sounds for the alien collisions and had the assets flipped once it reached the edge of the screen.
 
-## Demo Video Link
-https://youtu.be/u2XXIYTNiZI
+## Video Link
+
 
 ## Sound credits
 The laser sound is from Freesound.org by the creator 'nsstudios'
@@ -23,6 +23,7 @@ Link:   https://freesound.org/people/junggle/sounds/26777/
 The endgame music is Frédéric Chopin's "Raindrop" Prelude, Op 28, No. 15, converted to .mp3 using OnlyMP3
 Link:   https://www.youtube.com/watch?v=6OFHXmiZP38
 
-
+The font is Instrument Serif on Google Fonts, designed by Rodrigo Fuenzalida and Jordan Egstad
+Link:   https://fonts.google.com/specimen/Instrument+Serif?preview.script=Latn
 
 
