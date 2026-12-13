@@ -72,11 +72,9 @@ class AlienInvasion:
         self.button_click_sound = pygame.mixer.Sound(button_click_sound_path)
         self.button_click_sound.set_volume(0.6)
 
-        # Load background music.
-        music_path = Path("sounds/Swan_Lake.mp3")
-        pygame.mixer.music.load(music_path)
-        pygame.mixer.music.set_volume(0.7)
-        pygame.mixer.music.play(-1)
+        # Set up background and endgame music paths.
+        self.music_path = Path("sounds/Swan_Lake.mp3")
+        self.endgame_music_path = Path("sounds/Raindrop.mp3")
 
 
     def run_game(self):
@@ -118,6 +116,9 @@ class AlienInvasion:
 
             # Play button click sound
             self.button_click_sound.play()
+
+            # Start gameplay music.
+            self._play_background_music()
 
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
@@ -164,6 +165,19 @@ class AlienInvasion:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
             self.laser_sound.play()
+
+    def _play_background_music(self):
+        """Play looping background music during gameplay."""
+        pygame.mixer.music.load(self.music_path)
+        pygame.mixer.music.set_volume(0.4)
+        pygame.mixer.music.play(-1)
+
+
+    def _play_endgame_music(self):
+        """Play endgame music starting at two minutes."""
+        pygame.mixer.music.load(self.endgame_music_path)
+        pygame.mixer.music.set_volume(0.4)
+        pygame.mixer.music.play(loops=-1, start=120.0)
 
     def _update_bullets(self):
         """Update the position of bullets and get rif of old bullets"""
@@ -240,6 +254,9 @@ class AlienInvasion:
         else:
             self.game_active = False
             pygame.mouse.set_visible(True)
+
+            # Switch to endgame music.
+            self._play_endgame_music()
 
     def _create_fleet(self):
         """Create a filled triangular foramtion of aliens."""
