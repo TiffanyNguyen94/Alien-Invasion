@@ -2,6 +2,8 @@ import pygame
 
 from pygame.sprite import Sprite
 
+from pathlib import Path
+
 
 class Alien(Sprite):
     """A class to represent a single alien in the fleet."""
@@ -13,7 +15,8 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         # Load the alien image and set its rect attribute.
-        self.image = pygame.image.load('images/alien.bmp')
+        self.original_image = pygame.image.load('images/corrupted_storch.bmp')
+        self.image = pygame.transform.flip(self.original_image, True, False)
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen.
@@ -32,3 +35,7 @@ class Alien(Sprite):
         """Moving the alien to the right."""
         self.x += self.settings.alien_speed * self.settings.fleet_direction
         self.rect.x = self.x
+
+    def flip_image(self):
+        """Flip the alien image horizontally."""
+        self.image = pygame.transform.flip(self.image, True, False)
