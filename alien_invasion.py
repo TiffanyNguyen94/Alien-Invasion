@@ -235,6 +235,10 @@ class AlienInvasion:
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
+
+        # Play explosion sound when ship is hit.
+        self.explosion_sound.play()
+        
         if self.stats.ships_left > 0:
             # Decrement ships_left, and update scoreboard.
             self.stats.ships_left -= 1
