@@ -1,8 +1,15 @@
 ## Track 2 Custom Game Assets
-I drew corrupted Storch plushie sprites to replace the aliens. I added custom explosion sounds for the alien collisions and had the assets flipped once it reached the edge of the screen.
+I created a SIGNALIS-inspired fan-made reskin of the Alien Invasion game using Pygame.
+
+I drew custom pixel art of the Penrose ship and corrupted Storch plushies to replace the original sprites. I added custom laser, explosion, and button sound effects, along with looping background and endgame music. I also changed the background and laser colors, redesigned the UI with custom fonts, and replaced the original grid fleet with a filled triangle formation. The alien sprites flip direction when reaching the screen edges.
+
 
 ## Final Submission Video Link
 https://youtu.be/ZjYZBXkojjw
+
+
+## Art Credits
+The ship (Penrose Ship) and alien(Curropted Storch Plushies) art was created by me, Tiffany Nguyen
 
 ## Sound credits
 The laser sound is from Freesound.org by the creator 'nsstudios'
