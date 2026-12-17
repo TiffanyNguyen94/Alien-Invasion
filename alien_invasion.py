@@ -57,24 +57,9 @@ class AlienInvasion:
         # Make the Play button.
         self.play_button = Button(self, "PLAY")
 
-        # Load laser sound.
-        laser_sound_path = Path("sounds/laser.wav")
-        self.laser_sound = pygame.mixer.Sound(laser_sound_path)
-        self.laser_sound.set_volume(0.6)
+        # Load sound effects.
+        self._load_sounds()
 
-        # Load explosion sound
-        explosion_sound_path = Path("sounds/bad-explosion.wav")
-        self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
-        self.explosion_sound.set_volume(0.05)
-
-        # Load button click sound
-        button_click_sound_path = Path("sounds/button-sound.mp3")
-        self.button_click_sound = pygame.mixer.Sound(button_click_sound_path)
-        self.button_click_sound.set_volume(0.6)
-
-        # Set up background and endgame music paths.
-        self.music_path = Path("sounds/Swan_Lake.mp3")
-        self.endgame_music_path = Path("sounds/Raindrop.mp3")
 
 
     def run_game(self):
@@ -95,6 +80,29 @@ class AlienInvasion:
             # Redraw the screen during each pass through the loop.
             self.screen.fill(self.settings.bg_color)
             self.ship.blitme()
+
+    def _load_sounds(self):
+        """Load sound effects for the game."""
+        sound_folder = Path(__file__).resolve().parent / "sounds"
+
+        # Load laser sound.
+        laser_sound_path = Path("sounds/laser.wav")
+        self.laser_sound = pygame.mixer.Sound(laser_sound_path)
+        self.laser_sound.set_volume(0.6)
+
+        # Load explosion sound
+        explosion_sound_path = Path("sounds/bad-explosion.wav")
+        self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
+        self.explosion_sound.set_volume(0.05)
+
+        # Load button click sound
+        button_click_sound_path = Path("sounds/button-sound.mp3")
+        self.button_click_sound = pygame.mixer.Sound(button_click_sound_path)
+        self.button_click_sound.set_volume(0.6)
+
+        # Set up background and endgame music paths.
+        self.music_path = Path("sounds/Swan_Lake.mp3")
+        self.endgame_music_path = Path("sounds/Raindrop.mp3")
 
     def _check_events(self):
         """Respond to keypresses and mouse events."""
