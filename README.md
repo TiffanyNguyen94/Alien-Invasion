@@ -30,6 +30,8 @@ Link:   https://freesound.org/people/junggle/sounds/26777/
 The endgame music is Frédéric Chopin's "Raindrop" Prelude, Op 28, No. 15, converted to .mp3 using OnlyMP3
 Link:   https://www.youtube.com/watch?v=6OFHXmiZP38
 
+
+## Font credits
 The font is Instrument Serif on Google Fonts, designed by Rodrigo Fuenzalida and Jordan Egstad
 Link:   https://fonts.google.com/specimen/Instrument+Serif?preview.script=Latn
 
