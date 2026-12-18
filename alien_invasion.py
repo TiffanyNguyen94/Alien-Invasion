@@ -32,7 +32,7 @@ class AlienInvasion:
         self.settings.screen_height = self.screen.get_rect().height
 
         # Load and resize background image.
-        background_path = Path("images/star_map_bg.png")
+        background_path = Path("images/star_map_bg2.png")
         self.background = pygame.image.load(background_path).convert()
 
         self.background = pygame.transform.scale(
