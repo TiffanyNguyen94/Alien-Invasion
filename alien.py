@@ -15,7 +15,7 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         # Load the alien image and set its rect attribute.
-        self.original_image = pygame.image.load('images/corrupted_storch.bmp')
+        self.original_image = pygame.image.load('images/corrupted_storch_transparent.png')
         self.image = pygame.transform.flip(self.original_image, True, False)
         self.rect = self.image.get_rect()
 

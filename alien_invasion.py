@@ -30,6 +30,16 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         self.settings.screen_width = self.screen.get_rect().width
         self.settings.screen_height = self.screen.get_rect().height
+
+        # Load and resize background image.
+        background_path = Path("images/star_map_bg2.png")
+        self.background = pygame.image.load(background_path).convert()
+
+        self.background = pygame.transform.scale(
+            self.background,
+            (self.settings.screen_width, self.settings.screen_height)
+        )
+
         pygame.display.set_caption("Alien Invasion")
 
         # Create an instance to store game statistics,
@@ -55,23 +65,11 @@ class AlienInvasion:
         self.game_active = False
 
         # Make the Play button.
-        self.play_button = Button(self, "Play")
+        self.play_button = Button(self, "PLAY")
 
-        # Load laser sound.
-        laser_sound_path = Path("sounds/laser.wav")
-        self.laser_sound = pygame.mixer.Sound(laser_sound_path)
-        self.laser_sound.set_volume(0.6)
+        # Load sound effects.
+        self._load_sounds()
 
-        # Load explosion sound
-        explosion_sound_path = Path("sounds/bad-explosion.wav")
-        self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
-        self.explosion_sound.set_volume(0.05)
-
-        # Load background music.
-        music_path = Path("sounds/Swan_Lake.mp3")
-        pygame.mixer.music.load(music_path)
-        pygame.mixer.music.set_volume(0.7)
-        pygame.mixer.music.play(-1)
 
 
     def run_game(self):
@@ -93,6 +91,29 @@ class AlienInvasion:
             self.screen.fill(self.settings.bg_color)
             self.ship.blitme()
 
+    def _load_sounds(self):
+        """Load sound effects for the game."""
+        sound_folder = Path(__file__).resolve().parent / "sounds"
+
+        # Load laser sound.
+        laser_sound_path = Path("sounds/laser.wav")
+        self.laser_sound = pygame.mixer.Sound(laser_sound_path)
+        self.laser_sound.set_volume(0.6)
+
+        # Load explosion sound
+        explosion_sound_path = Path("sounds/bad-explosion.wav")
+        self.explosion_sound = pygame.mixer.Sound(explosion_sound_path)
+        self.explosion_sound.set_volume(0.05)
+
+        # Load button click sound
+        button_click_sound_path = Path("sounds/button-sound.mp3")
+        self.button_click_sound = pygame.mixer.Sound(button_click_sound_path)
+        self.button_click_sound.set_volume(0.6)
+
+        # Set up background and endgame music paths.
+        self.music_path = Path("sounds/Swan_Lake.mp3")
+        self.endgame_music_path = Path("sounds/Raindrop.mp3")
+
     def _check_events(self):
         """Respond to keypresses and mouse events."""
         for event in pygame.event.get():
@@ -110,6 +131,13 @@ class AlienInvasion:
         """Start a new game when the player clicks Play."""
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
         if button_clicked and not self.game_active:
+
+            # Play button click sound
+            self.button_click_sound.play()
+
+            # Start gameplay music.
+            self._play_background_music()
+
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
 
@@ -156,6 +184,19 @@ class AlienInvasion:
             self.bullets.add(new_bullet)
             self.laser_sound.play()
 
+    def _play_background_music(self):
+        """Play looping background music during gameplay."""
+        pygame.mixer.music.load(self.music_path)
+        pygame.mixer.music.set_volume(0.4)
+        pygame.mixer.music.play(-1)
+
+
+    def _play_endgame_music(self):
+        """Play endgame music starting at two minutes."""
+        pygame.mixer.music.load(self.endgame_music_path)
+        pygame.mixer.music.set_volume(0.4)
+        pygame.mixer.music.play(loops=-1, start=120.0)
+
     def _update_bullets(self):
         """Update the position of bullets and get rif of old bullets"""
         self.bullets.update()
@@ -186,6 +227,9 @@ class AlienInvasion:
             self._create_fleet()
             self.settings.increase_speed()
 
+            # Reset fleet direction so new aliens face and move right.
+            self.settings.fleet_direction = 1
+
             # Increase level.
             self.stats.level += 1
             self.sb.prep_level()
@@ -212,6 +256,10 @@ class AlienInvasion:
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
+
+        # Play explosion sound when ship is hit.
+        self.explosion_sound.play()
+        
         if self.stats.ships_left > 0:
             # Decrement ships_left, and update scoreboard.
             self.stats.ships_left -= 1
@@ -220,6 +268,9 @@ class AlienInvasion:
             # Get rid of any remaining bullets and aliens.
             self.bullets.empty()
             self.aliens.empty()
+
+            # Reset fleet direction so aliens face and move right.
+            self.settings.fleet_direction = 1
 
             # Create a new fleet and center the ship.
             self._create_fleet()
@@ -231,6 +282,9 @@ class AlienInvasion:
         else:
             self.game_active = False
             pygame.mouse.set_visible(True)
+
+            # Switch to endgame music.
+            self._play_endgame_music()
 
     def _create_fleet(self):
         """Create a filled triangular foramtion of aliens."""
@@ -284,7 +338,7 @@ class AlienInvasion:
 
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen."""
-        self.screen.fill(self.settings.bg_color)
+        self.screen.blit(self.background, (0, 0))
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.ship.blitme()
