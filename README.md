@@ -3,6 +3,7 @@ I created a SIGNALIS-inspired fan-made reskin of the Alien Invasion game using P
 
 
 ## Final Project Submissions
+Option 2 - Recorded Video
 
 Presentation Video Link:
 https://youtu.be/PDy9XxTgT7E
