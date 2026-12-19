@@ -20,9 +20,6 @@ The ship (Penrose Ship) and alien(Corrupted Storch Plushies) and background (Sta
 The laser sound is from Freesound.org by the creator 'nsstudios'
 Link:   https://freesound.org/people/nsstudios/sounds/344276/
 
-The 8-bit explosion sound is from Freesound.org by the creator 'jhyland'
-Link:   https://freesound.org/people/jhyland/sounds/539668/
-
 The "bad explosion" sound is from Freesound.org by the creator 'deleted_user_364925'
 Link:   https://freesound.org/people/deleted_user_364925/sounds/47252/
 
