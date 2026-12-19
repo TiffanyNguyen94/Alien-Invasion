@@ -5,7 +5,7 @@ I created a SIGNALIS-inspired fan-made reskin of the Alien Invasion game using P
 ## Final Project Submissions
 Option 2 - Recorded Video
 
-Presentation Video Link:
+Final Presentation Video Link:
 https://youtu.be/PDy9XxTgT7E
 
 Presentation Link: 
@@ -13,6 +13,9 @@ https://docs.google.com/presentation/d/117x7bjQeGw_4-4ujCJzzOZ6lSHSXREG0ehz5lJam
 
 Gameplay Demo Video Link:
 https://youtu.be/2_CovWz4NPc 
+
+Previous Final Project Demo Link:
+https://youtu.be/ZjYZBXkojjw
 
 ## Art Credits
 The ship (Penrose Ship) and alien(Corrupted Storch Plushies) and background (Star Map) art was created by me, Tiffany Nguyen
